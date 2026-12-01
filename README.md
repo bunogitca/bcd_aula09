@@ -36,7 +36,9 @@ utilizados nas consultas.
 O código abaixo cria o banco `Pizzaria`, suas cinco tabelas e popula as
 tabelas com os registros fornecidos no material da aula.
 
-``` sql
+<details><summary>sql</summary>
+
+```sql
 drop database if exists Pizzaria;
 create database Pizzaria charset=UTF8 collate utf8_general_ci;
 use Pizzaria;
