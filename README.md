@@ -748,7 +748,7 @@ Para visualizar:
 SELECT * FROM vw_relatorio_pedidos_itens;
 ```
 
-### 5.3 - Valor total de cada pedido
+### 5.1 - Valor total de cada pedido
 
 ``` sql
 CREATE OR REPLACE VIEW vw_total_por_pedido AS
@@ -770,7 +770,7 @@ Para visualizar:
 SELECT * FROM vw_total_por_pedido;
 ```
 
-### 5.4 - Quantidade de pizzas por pedido
+### 5.2 - Quantidade de pizzas por pedido
 
 
 ``` sql
