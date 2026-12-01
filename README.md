@@ -1,4 +1,4 @@
-# SENAI --- BCD Aula 09: Consultas, índices e relatórios
+# BCD Aula 09
 
 ## 1. Explicação da atividade
 
