@@ -1,26 +1,6 @@
 # BCD Aula 09
 
-## 1. Explicação da atividade
-
-Esta atividade utiliza um banco de dados de uma pizzaria para praticar
-comandos SQL de diferentes categorias:
-
--   **DDL (Data Definition Language):** criação da estrutura do banco de
-    dados e das tabelas.
--   **DML (Data Manipulation Language):** inserção e atualização de
-    registros.
--   **DQL (Data Query Language):** consultas para recuperar e analisar
-    informações.
--   **Índices (`INDEX`):** criação de um índice para apoiar pesquisas
-    pelo nome dos clientes.
--   **Views (`VIEW`):** criação de consultas salvas para gerar
-    relatórios.
-
-O banco contém as tabelas `Clientes`, `Pizzas`, `Telefones`, `Pedidos` e
-`Itens_Pedido`. O script inicial cria essas tabelas e insere os dados
-utilizados nas consultas.
-
-## 2. Como executar a atividade
+## 1. Como executar a atividade
 
 1.  Inicie o MySQL pelo XAMPP ou abra o MySQL Workbench/phpMyAdmin.
 2.  Execute integralmente o código de criação e população do banco
