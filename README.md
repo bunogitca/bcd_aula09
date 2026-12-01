@@ -685,6 +685,7 @@ select * from Itens_Pedido;
 -- Mostrar todas as tabelas no fim do script
 show tables;
 ```
+</details>
 
 ## 4. Consultas 
 
