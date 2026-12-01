@@ -722,10 +722,6 @@ ORDER BY pi.nome;
 
 ## 5. Desafios --- índices e Views
 
-### 5.1 e 5.2 - Relatório completo com subtotal
-
-O objetivo é criar um relatório que mostre todos os pedidos, itens, nome dos clientes e nome das pizzas. Além de acrescentar uma coluna chamada subtotal que seja o calculo do preco unitário da pizza vezes a quantidade.
-
 ``` sql
 USE Pizzaria;
 
@@ -754,8 +750,6 @@ SELECT * FROM vw_relatorio_pedidos_itens;
 
 ### 5.3 - Valor total de cada pedido
 
-O objetivo é agrupar os pedidos e calcule o valor total.
-
 ``` sql
 CREATE OR REPLACE VIEW vw_total_por_pedido AS
 SELECT
@@ -778,7 +772,6 @@ SELECT * FROM vw_total_por_pedido;
 
 ### 5.4 - Quantidade de pizzas por pedido
 
-O objetivo é agrupar os pedidos e conte quantas pizzas cada pedido possui.
 
 ``` sql
 CREATE OR REPLACE VIEW vw_quantidade_pizzas_por_pedido AS
@@ -801,27 +794,8 @@ Para visualizar:
 SELECT * FROM vw_quantidade_pizzas_por_pedido;
 ```
 
-## 6. Manipulação de dados (DML)
+## 6. DML
 
-A parte DML realiza as operações solicitadas:
-
-1.  Cadastrar o cliente **Gaspar Oliveira**, no endereço Rua Lizandro
-    Silva, nº 21, bairro São Dimas, referência "Ao lado da igrejinha".
-2.  Cadastrar o telefone **19 99898-1141**.
-3.  Criar o primeiro pedido com **1 pizza Margherita e 2 pizzas
-    Napolitana**.
-4.  Cadastrar a pizza **A moda do chef**, com sua descrição e preço de
-    **R\$ 41,90**.
-5.  Criar um segundo pedido inicialmente com **2 pizzas A moda do
-    chef**.
-6.  Atualizar a quantidade para **3 pizzas A moda do chef** e
-    acrescentar **1 pizza Margherita**.
-7.  Recalcular os valores totais dos pedidos e consultar os registros
-    para conferir o resultado.
-
-O bloco DML completo, incluindo os comandos de conferência, está no
-arquivo `queries.sql`. Para executá-lo separadamente, utilize o trecho a
-seguir:
 
 ### DML: cadastro do cliente Gaspar e seu primeiro pedido
 
@@ -871,8 +845,6 @@ VALUES (
     41.90
 );
 ```
- 
-### Segundo pedido de Gaspar: inicialmente 2 pizzas A moda do chef
 
 ```sql
 INSERT INTO Pedidos (cliente_id, data, hora, valor)
@@ -885,8 +857,6 @@ SELECT @pedido_chef, pizza_id, 2, valor
 FROM Pizzas WHERE nome = 'A moda do chef';
 ```
 
-### Atualização solicitada: alterar para 3 A moda do chef
-
 ```sql
 UPDATE Itens_Pedido
 SET quantidade = 3
@@ -894,15 +864,11 @@ WHERE pedido_id = @pedido_chef
   AND pizza_id = (SELECT pizza_id FROM Pizzas WHERE nome = 'A moda do chef');
 ```
 
-### Acrescentar 1 Margherita ao mesmo pedido
-
 ```sql
 INSERT INTO Itens_Pedido (pedido_id, pizza_id, quantidade, valor)
 SELECT @pedido_chef, pizza_id, 1, valor
 FROM Pizzas WHERE nome = 'Margherita';
 ```
-
-### Recalcular o valor total do pedido atualizado
 
 ```sql
 UPDATE Pedidos
@@ -913,8 +879,6 @@ SET valor = (
 )
 WHERE pedido_id = @pedido_chef;
 ```
-
-### Conferir os dois pedidos de Gaspar
 
 ```sql
 SELECT p.pedido_id, c.nome, p.data, p.hora, p.valor,
